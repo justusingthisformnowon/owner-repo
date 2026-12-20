@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API-Tutorial · KI-Router WebApp</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>API-Tutorial</h1>
+    <nav>
+      <a href="/">Zur WebApp</a>
+    </nav>
+  </header>
+  <main id="tutorial">
+    <section>
+      <h2>Offizielle API-Schlüssel verbinden</h2>
+      <p>Die WebApp verwendet ausschließlich offizielle API-Zugänge. Consumer-Logins, Browser-Automation und das Umgehen von Limits sind nicht Teil dieses Projekts.</p>
+      <h3>1. Lokale Konfiguration vorbereiten</h3>
+      <ol>
+        <li>Kopiere <code>.env.example</code> nach <code>.env</code>.</li>
+        <li>Trage deine API-Schlüssel in <code>.env</code> ein.</li>
+        <li>Starte die WebApp mit <code>python3 server.py</code> neu.</li>
+      </ol>
+      <pre>cp .env.example .env
+python3 server.py</pre>
+    </section>
+    <section>
+      <h2>2. Provider einrichten</h2>
+      <h3>Mistral</h3>
+      <ol>
+        <li>Erstelle ein Konto auf <a href="https://console.mistral.ai/">Mistral Console</a>.</li>
+        <li>Öffne die API-Keys und erstelle einen Schlüssel.</li>
+        <li>Setze <code>MISTRAL_API_KEY</code> und optional <code>MISTRAL_MODEL</code>.</li>
+      </ol>
+      <h3>OpenAI / ChatGPT</h3>
+      <ol>
+        <li>Öffne <a href="https://platform.openai.com/api-keys">OpenAI API Keys</a>.</li>
+        <li>Erstelle einen neuen API-Schlüssel.</li>
+        <li>Setze <code>OPENAI_API_KEY</code> und optional <code>OPENAI_MODEL</code>.</li>
+      </ol>
+      <h3>Anthropic / Claude</h3>
+      <ol>
+        <li>Erstelle ein Konto auf <a href="https://console.anthropic.com/">Anthropic Console</a>.</li>
+        <li>Erstelle einen API-Schlüssel.</li>
+        <li>Setze <code>ANTHROPIC_API_KEY</code> und optional <code>ANTHROPIC_MODEL</code>.</li>
+      </ol>
+      <h3>xAI / Grok</h3>
+      <ol>
+        <li>Erstelle ein Konto auf <a href="https://console.x.ai/">SpaceXSI Console</a>.</li>
+        <li>Öffne die API-Keys-Seite und erstelle einen Schlüssel.</li>
+        <li>Setze <code>XAI_API_KEY</code> und optional <code>XAI_MODEL</code>.</li>
+      </ol>
+      <p>Groq ist im MVP nicht enthalten, weil die aktuell gelisteten Modelle Kosten ausweisen können.</p>
+    </section>
+    <section>
+      <h2>3. Optionalen lokalen Login aktivieren</h2>
+      <p>Setze <code>APP_USER</code> und <code>APP_PASSWORD</code> in <code>.env</code>. Danach verlangt die WebApp einen Basic Auth Login.</p>
+      <pre>APP_USER=dein-benutzername
+APP_PASSWORD=dein-passwort</pre>
+    </section>
+    <section>
+      <h2>4. Verbindung prüfen</h2>
+      <ol>
+        <li>Starte die WebApp neu.</li>
+        <li>Öffne <a href="http://127.0.0.1:8000/api/providers">/api/providers</a>.</li>
+        <li>Bei <code>configured: true</code> ist der Provider bereit.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>5. Häufige Fehler</h2>
+      <ul>
+        <li><strong>401:</strong> API-Key oder Login prüfen.</li>
+        <li><strong>429:</strong> Rate Limit erreicht; später erneut versuchen.</li>
+        <li><strong>402:</strong> Billing oder Freikontingent prüfen.</li>
+        <li><strong>404:</strong> Modellname in <code>.env</code> prüfen.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Sicherheit</h2>
+      <ul>
+        <li>API-Schlüssel niemals im Chat posten oder committen.</li>
+        <li>Freikontingente und Ausgabenlimits der Provider prüfen.</li>
+        <li>Keine sensiblen oder personenbezogenen Daten an ungeeignete Free-Tiers senden.</li>
+        <li>Keine automatisierten Weiterklicks oder Limit-Umgehung.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

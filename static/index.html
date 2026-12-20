@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Router WebApp</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>KI-Router WebApp</h1>
+    <nav>
+      <a href="/">WebApp</a>
+      <a href="/tutorial">API-Tutorial</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Neue Aufgabe</h2>
+      <form id="run-form">
+        <label for="task">Aufgabe</label>
+        <textarea id="task" rows="5" required placeholder="Was soll die KI für dich tun?"></textarea>
+        <label for="provider">Provider</label>
+        <select id="provider"></select>
+        <button type="submit">Ausführen</button>
+      </form>
+      <p class="hint">Lokal · offizielle APIs · keine Limit-Umgehung</p>
+    </section>
+    <section>
+      <h2>Ergebnis</h2>
+    <div id="status" role="status"></div>
+      <pre id="result"></pre>
+    </section>
+    <section>
+      <h2>Verlauf</h2>
+      <ul id="runs"></ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
